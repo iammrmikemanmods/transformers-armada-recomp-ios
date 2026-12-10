@@ -22,10 +22,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Configure the device build
+      - name: Check Xcode and the iOS SDK
+        timeout-minutes: 3
         run: |
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Configure the device build
+        timeout-minutes: 5
+        run: |
           cmake -S IOS -B build/ios -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_SYSROOT=iphoneos \

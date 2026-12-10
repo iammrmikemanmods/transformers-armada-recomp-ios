@@ -11,9 +11,8 @@ set(SDL_STATIC ON CACHE BOOL "")
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "")
 set(SDL_INSTALL OFF CACHE BOOL "")
 FetchContent_Declare(SDL3
-    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-    GIT_TAG release-3.4.18
-    GIT_SHALLOW TRUE
+    URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-3.4.18.tar.gz
+    URL_HASH SHA256=9c75cf16330322c217dedd2e0609f1124f1b54b8633e763467b4684d0f4334a3
 )
 FetchContent_MakeAvailable(SDL3)
 
