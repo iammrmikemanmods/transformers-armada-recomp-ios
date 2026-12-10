@@ -17,14 +17,8 @@ body:
     id: device
     attributes:
       label: Device and iOS version
-      placeholder: iPhone XR, iOS 17.x
     validations:
       required: true
-  - type: input
-    id: install
-    attributes:
-      label: Install method
-      description: For install or launch issues, include the AppSync Unified version if relevant.
   - type: textarea
     id: reproduction
     attributes:
