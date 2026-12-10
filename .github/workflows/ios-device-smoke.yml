@@ -1,0 +1,67 @@
+name: iOS device test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ios-device-smoke]
+    paths:
+      - 'IOS/**'
+      - '.github/workflows/ios-device-smoke.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure the device build
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          cmake -S IOS -B build/ios -G Xcode \
+            -DCMAKE_SYSTEM_NAME=iOS \
+            -DCMAKE_OSX_SYSROOT=iphoneos \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=17.0 \
+            -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO
+
+      - name: Compile the device app
+        run: cmake --build build/ios --config Release --target ArmadaIOS
+
+      - name: Package and verify the IPA
+        shell: bash
+        run: |
+          app="build/ios/device/ArmadaIOS.app"
+          executable="$app/ArmadaIOS"
+          test -x "$executable"
+          plutil -lint "$app/Info.plist"
+          test "$(xcrun lipo -archs "$executable")" = arm64
+
+          build_info="$(xcrun vtool -show-build "$executable")"
+          printf '%s\n' "$build_info"
+          grep -Eq '^[[:space:]]*platform IOS$' <<< "$build_info"
+          grep -Eq '^[[:space:]]*minos 17\.0$' <<< "$build_info"
+
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --strict "$app"
+
+          mkdir -p build/ios/package/Payload
+          cp -R "$app" build/ios/package/Payload/
+          cd build/ios/package
+          zip -qry ArmadaIOS-Test.ipa Payload
+          unzip -tq ArmadaIOS-Test.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArmadaIOS-Test
+          path: build/ios/package/ArmadaIOS-Test.ipa
+          if-no-files-found: error
+          retention-days: 14
