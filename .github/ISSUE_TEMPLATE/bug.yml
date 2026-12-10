@@ -1,43 +1,40 @@
-name: Bug report
-description: Something does not work, looks wrong or crashes.
+name: iOS bug report
+description: Report a build, installation, launch, or gameplay problem on iOS.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for the report. Please never attach game data: no disc images, no extracted files,
-        no save states, no memory cards and no play recordings. Screenshots and short videos are fine.
+        Include only relevant, sanitized logs. Keep disc images, extracted game files, generated code, save files, and game-containing IPAs out of issues.
   - type: input
-    id: version
+    id: build
     attributes:
-      label: Version
-      description: F1 > About shows it.
-    validations:
-      required: true
-  - type: dropdown
-    id: renderer
-    attributes:
-      label: Renderer
-      options: [Native, Emulated, Not sure]
+      label: Build or commit
+      description: Provide the GitHub Actions run URL or commit SHA if available.
     validations:
       required: true
   - type: input
-    id: pc
+    id: device
     attributes:
-      label: Your PC
-      description: Graphics card, Windows version and screen resolution.
+      label: Device and iOS version
+      placeholder: iPhone XR, iOS 17.x
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: Install method
+      description: For install or launch issues, include the AppSync Unified version if relevant.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and result
+      description: Include what you tried, what happened, and what you expected.
     validations:
       required: true
   - type: textarea
-    id: what
+    id: logs
     attributes:
-      label: What happened
-      description: What you did, what happened, and what you expected. Where in the game (level, area)?
-    validations:
-      required: true
-  - type: textarea
-    id: settings
-    attributes:
-      label: settings.ini
-      description: Paste the contents of settings.ini from your install folder.
-      render: ini
+      label: Relevant logs
+      description: Remove identifiers and personal paths before pasting.
+      render: text
