@@ -22,7 +22,6 @@ set_target_properties(ArmadaIOS PROPERTIES
     MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.iammrmikemanmods.armadaios"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "0.1.0"
     MACOSX_BUNDLE_BUNDLE_VERSION "1"
-    XCODE_ATTRIBUTE_CONFIGURATION_BUILD_DIR "${CMAKE_BINARY_DIR}/device"
-    XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/device"
 )
 target_link_libraries(ArmadaIOS PRIVATE SDL3::SDL3-static "-framework Foundation")
